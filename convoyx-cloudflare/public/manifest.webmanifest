@@ -1,0 +1,9 @@
+{
+  "name": "ConvoyX",
+  "short_name": "ConvoyX",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b121a",
+  "theme_color": "#101923",
+  "description": "Live road-trip convoy tracking"
+}

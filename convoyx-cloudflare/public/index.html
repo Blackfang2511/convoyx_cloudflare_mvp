@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101923"><meta name="description" content="Live road-trip convoy tracking">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <title>ConvoyX — Travel together</title>
+</head>
+<body>
+  <header><div class="brand"><span class="logo">✦</span><div><b>ConvoyX</b><small>Travel together. Arrive together.</small></div></div><span id="connection" class="pill muted">Offline</span></header>
+  <main>
+    <section id="welcome" class="panel">
+      <div class="eyebrow">YOUR ROAD TRIP, CONNECTED</div><h1>Keep your convoy<br><em>in sight.</em></h1>
+      <p class="sub">Create a trip or join your friends with a six-character code. Track cars, see distances and get nearby stop alerts.</p>
+      <div class="tabs"><button class="tab active" data-tab="create">Create trip</button><button class="tab" data-tab="join">Join trip</button></div>
+      <form id="tripForm">
+        <label>Your name<input id="name" maxlength="40" placeholder="e.g. Arun" required></label>
+        <label>Car name<input id="car" maxlength="40" placeholder="e.g. Blue Creta" required></label>
+        <label id="destinationWrap">Destination<input id="destination" maxlength="100" placeholder="e.g. Ooty"></label>
+        <label id="codeWrap" class="hidden">Trip code<input id="code" maxlength="6" placeholder="ABC123" autocapitalize="characters"></label>
+        <button class="primary" type="submit" id="submitTrip">Create my trip →</button>
+      </form>
+      <p class="tiny">Location sharing is visible to everyone who has your trip code. Only share the code with people you trust.</p>
+      <div id="formError" class="error"></div>
+    </section>
+    <section id="dashboard" class="hidden">
+      <div class="tripbar panel"><div><div class="eyebrow">LIVE CONVOY</div><h2 id="tripTitle">Your trip</h2><span id="tripCodeLabel" class="code"></span></div><button id="shareBtn" class="secondary">Share code</button></div>
+      <div id="map"></div>
+      <div class="panel statusbar"><div><span class="live-dot"></span><b id="statusText">Connecting…</b><small id="memberCount">0 cars connected</small></div><button id="locateBtn" class="secondary">My location</button></div>
+      <div class="sectionhead"><h3>Cars in your convoy</h3><span class="tiny">Distances are straight-line</span></div>
+      <div id="cars" class="cars"></div>
+      <div class="panel musicbox"><div><div class="eyebrow">NOW PLAYING · OPTIONAL</div><b>Share your song</b><p class="tiny">Enter the current song manually in this web MVP. Automatic Android media detection is a later native integration.</p></div><div class="musicinputs"><input id="songTitle" placeholder="Song title"><input id="songArtist" placeholder="Artist"><button id="saveSong" class="secondary">Update</button></div></div>
+      <button id="endTrip" class="danger">Stop sharing and leave trip</button>
+    </section>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js"></script>
+</body></html>

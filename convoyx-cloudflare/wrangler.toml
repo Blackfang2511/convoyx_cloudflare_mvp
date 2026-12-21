@@ -1,0 +1,22 @@
+name = "convoyx"
+main = "src/worker.js"
+compatibility_date = "2026-12-21"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[[durable_objects.bindings]]
+name = "TRIP_ROOMS"
+class_name = "TripRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["TripRoom"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "convoyx-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
